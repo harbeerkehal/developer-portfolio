@@ -63,6 +63,7 @@ export const skillCategories: SkillCategory[] = [
       'Power BI',
       'SharePoint',
       'Oracle Siebel CRM',
+      'Microsoft Office 365'
     ],
   },
 
@@ -73,7 +74,7 @@ export const skillCategories: SkillCategory[] = [
 
     skills: [
       'Requirements Analysis',
-      'Business Process Mapping',
+      'Process Mapping',
       'Data Migration',
       'Process Automation',
       'Stakeholder Collaboration',

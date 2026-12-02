@@ -70,7 +70,7 @@ export const professionalImpact: ImpactMetric[] = [
   },
   {
     value: '~4,300',
-    description: 'Entrepreneurs, festivals and events supported across applications',
+    description: 'Entrepreneurs, festivals and events supported',
   },
   {
     value: '~67%',

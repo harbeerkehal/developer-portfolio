@@ -1,5 +1,6 @@
 export interface ProjectScreenshot {
   src: string;
+  previewSrc: string;
   alt: string;
   label: string;
 }
@@ -46,10 +47,26 @@ export const projects: Project[] = [
       'CI/CD'
     ],
 
-    image: '/images/projects/sharpsight.png',
-
-    imageAlt:
-      'SharpSight Student Marketplace application interface',
+    screenshots: [
+      {
+        src: '/images/projects/sharpsight/listing.webp',
+        previewSrc: '/images/projects/sharpsight/listing-preview.webp',
+        alt: 'SharpSight furniture listing details',
+        label: 'Listing Details',
+      },
+      {
+        src: '/images/projects/sharpsight/marketplace.webp',
+        previewSrc: '/images/projects/sharpsight/marketplace-preview.webp',
+        alt: 'SharpSight student marketplace browsing interface',
+        label: 'Marketplace',
+      },
+      {
+        src: '/images/projects/sharpsight/messages.webp',
+        previewSrc: '/images/projects/sharpsight/messages-preview.webp',
+        alt: 'SharpSight integrated messaging interface',
+        label: 'Messaging',
+      },
+    ],
   },
 
   {
@@ -65,8 +82,8 @@ export const projects: Project[] = [
 
     role: 'Full-Stack Developer',
 
-   description:
-    'An accessible mobile healthcare application designed for medical camps in rural India, supporting patient registration, biometric functionality, clinical data collection and healthcare analytics through scalable backend infrastructure.',
+    description:
+      'An accessible mobile healthcare application designed for medical camps in rural India, supporting patient registration, biometric functionality, clinical data collection and healthcare analytics through scalable backend infrastructure.',
 
     technologies: [
       'React Native',
@@ -80,17 +97,20 @@ export const projects: Project[] = [
 
     screenshots: [
       {
-        src: '/images/projects/healthcareApp/analytics.png',
+        src: '/images/projects/healthcareApp/analytics.webp',
+        previewSrc: '/images/projects/healthcareApp/analytics-preview.webp',
         alt: 'Healthcare analytics showing symptom distribution and medical history',
         label: 'Analytics',
       },
       {
-        src: '/images/projects/healthcareApp/dashboard.png',
+        src: '/images/projects/healthcareApp/dashboard.webp',
+        previewSrc: '/images/projects/healthcareApp/dashboard-preview.webp',
         alt: 'Healthcare application dashboard with patient statistics and quick actions',
         label: 'Dashboard',
       },
       {
-        src: '/images/projects/healthcareApp/patient-profile.png',
+        src: '/images/projects/healthcareApp/patient-profile.webp',
+        previewSrc: '/images/projects/healthcareApp/patient-profile-preview.webp',
         alt: 'Patient profile displaying demonstration clinical records',
         label: 'Patient Management',
       },

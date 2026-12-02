@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { ArrowUpRight, Code2 } from 'lucide-react';
 
@@ -46,7 +47,7 @@ function ProjectCard({ project }: ProjectCardProps) {
 
               {project.screenshots?.map((screenshot, index) => (
                 <div
-                  key={screenshot.src}
+                  key={screenshot.previewSrc}
                   className={`mobile-showcase-item ${
                     index === 1 ? 'mobile-showcase-featured' : ''
                   }`}
@@ -54,20 +55,21 @@ function ProjectCard({ project }: ProjectCardProps) {
 
                   <div className="mobile-device">
 
-                    {failedScreenshots.includes(screenshot.src) ? (
+                    {failedScreenshots.includes(screenshot.previewSrc) ? (
                       <div className="mobile-image-placeholder">
                         Screenshot unavailable
                       </div>
                     ) : (
                       <img
-                        src={screenshot.src}
+                        src={screenshot.previewSrc}
                         alt={screenshot.alt}
                         className="mobile-screenshot"
                         loading="lazy"
+                        decoding="async"
                         onError={() =>
                           setFailedScreenshots((previous) => [
                             ...previous,
-                            screenshot.src,
+                            screenshot.previewSrc,
                           ])
                         }
                       />
@@ -99,6 +101,7 @@ function ProjectCard({ project }: ProjectCardProps) {
             alt={project.imageAlt ?? project.title}
             className="project-image"
             loading="lazy"
+            decoding="async"
             onError={() => setImageFailed(true)}
           />
 
@@ -129,7 +132,7 @@ function ProjectCard({ project }: ProjectCardProps) {
       <div className="project-metadata mono-label">
 
         <span>
-          {project.number} / {project.category}
+          {project.category}
         </span>
 
         <span>
@@ -189,8 +192,8 @@ function ProjectCard({ project }: ProjectCardProps) {
             rel="noopener noreferrer"
             className="project-github-link mono-label"
           >
-            <Code2 size={16} />
-              GitHub
+            <Code2 size={16} aria-hidden="true" />
+            GitHub
             <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         )}

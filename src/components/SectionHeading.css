@@ -1,3 +1,5 @@
+/* Section heading */
+
 .section-heading {
   margin-bottom: clamp(40px, 5vw, 72px);
 }
@@ -13,6 +15,26 @@
   border-bottom: 1px solid;
 }
 
+
+/* Typography */
+
+.section-heading .mono-label {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.section-heading-description {
+  text-align: right;
+}
+
+
+/* Border colours */
+
 .section-dark .section-heading-inner {
   border-color: var(--color-border-dark);
 }
@@ -21,16 +43,18 @@
   border-color: var(--color-border-light);
 }
 
-.section-heading-description {
-  text-align: right;
-}
+
+/* Mobile responsiveness */
 
 @media (max-width: 600px) {
+
   .section-heading-inner {
     gap: 12px;
+    padding-bottom: 14px;
   }
 
-  .section-heading-description {
-    font-size: 0.625rem;
+  .section-heading .mono-label {
+    font-size: 0.875rem;
   }
+
 }

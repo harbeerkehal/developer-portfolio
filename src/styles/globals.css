@@ -16,7 +16,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 80px;
 }
 
@@ -135,12 +135,12 @@ img {
 /* Technical labels */
 
 .mono-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
+  font-family: var(--font-primary);
+  font-size: 0.8125rem;
   font-weight: 400;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.4;
 }
 
 /* Horizontal dividers */

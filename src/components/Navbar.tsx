@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+
 import './Navbar.css';
 
 const navigationLinks = [
@@ -15,16 +17,18 @@ function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <a
-          href="#home"
+
+        <Link
+          to="/#home"
           className="navbar-brand"
           onClick={() => setMenuOpen(false)}
         >
           <span className="brand-mark">/</span>
           Harbeer Kehal
-        </a>
+        </Link>
 
         <button
+          type="button"
           className="mobile-menu-toggle"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
@@ -40,15 +44,16 @@ function Navbar() {
           className={`navbar-links ${menuOpen ? 'is-open' : ''}`}
         >
           {navigationLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
-              href={link.href}
+              to={`/${link.href}`}
               onClick={() => setMenuOpen(false)}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
+
       </div>
     </header>
   );

@@ -1,6 +1,7 @@
 import { ArrowUpRight, ArrowDown } from 'lucide-react';
 import './Hero.css';
 import InteractiveGeometry from '../components/InteractiveGeometry';
+import { Link } from 'react-router-dom';
 
 function Hero() {
   return (
@@ -22,12 +23,12 @@ function Hero() {
 
             <h1 id="hero-title" className="hero-title">
               Software
-            <br />
+              <br />
               Engineer.
             </h1>
 
-            <p className="hero-specialties mono-label">
-              Full-stack / Backend / Automation
+            <p className="hero-specialties">
+              Full-stack · Backend · Automation
             </p>
 
             <p className="hero-description">
@@ -36,21 +37,22 @@ function Hero() {
             </p>
 
             <div className="hero-actions">
-              <a
-                href="#experience"
+              <Link
+                to="/#experience"
                 className="hero-primary-button"
               >
                 View Experience
                 <ArrowUpRight size={18} />
-              </a>
+              </Link>
 
-              <a
-                href="#contact"
+              <Link
+                to="/#contact"
                 className="hero-secondary-button"
               >
                 Get in Touch
-              </a>
+              </Link>
             </div>
+
           </div>
 
           {/* Right: Interactive geometry */}
@@ -63,7 +65,7 @@ function Hero() {
               <span className="frame-corner bottom-left" />
               <span className="frame-corner bottom-right" />
 
-              <InteractiveGeometry/>
+              <InteractiveGeometry />
 
             </div>
 
@@ -83,13 +85,13 @@ function Hero() {
             <span>Western University / 2027</span>
           </div>
 
-          <a
-            href="#experience"
+          <Link
+            to="/#experience"
             className="hero-scroll mono-label"
           >
             Scroll to Explore
             <ArrowDown size={16} />
-          </a>
+          </Link>
         </div>
 
       </div>

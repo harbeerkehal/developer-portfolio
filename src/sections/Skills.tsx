@@ -1,4 +1,3 @@
-
 import SectionHeading from '../components/SectionHeading';
 
 import {
@@ -52,10 +51,6 @@ function Skills() {
               className="skill-category"
             >
 
-              <span className="skill-category-number mono-label">
-                {category.number} /
-              </span>
-
               <h3 className="skill-category-title">
                 {category.title}
               </h3>
@@ -84,10 +79,6 @@ function Skills() {
         <article className="professional-skills">
 
           <div className="professional-skills-heading">
-
-            <span className="skill-category-number mono-label">
-              07 /
-            </span>
 
             <h3 className="skill-category-title">
               Professional Skills

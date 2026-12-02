@@ -1,6 +1,12 @@
+
+/* ========================================
+   NAVBAR
+======================================== */
+
 .navbar {
   position: relative;
   z-index: 100;
+
   background-color: var(--color-dark);
   color: var(--color-text-light);
 }
@@ -15,6 +21,10 @@
   gap: 32px;
 }
 
+
+/* ========================================
+   BRAND
+======================================== */
 
 .navbar-brand {
   display: inline-flex;
@@ -35,6 +45,9 @@
 }
 
 
+/* ========================================
+   NAVIGATION LINKS
+======================================== */
 
 .navbar-links {
   display: flex;
@@ -51,6 +64,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
 
 /* Underline hover animation */
 
@@ -78,7 +92,10 @@
   transform-origin: left;
 }
 
-/* Mobile menu */
+
+/* ========================================
+   MOBILE MENU BUTTON
+======================================== */
 
 .mobile-menu-toggle {
   display: none;
@@ -88,19 +105,28 @@
   color: inherit;
 
   padding: 8px;
+  cursor: pointer;
 }
 
+
+/* ========================================
+   MOBILE NAVIGATION
+======================================== */
+
 @media (max-width: 768px) {
+
   .navbar-inner {
     min-height: 72px;
   }
 
   .mobile-menu-toggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .navbar-links {
-    display: none;
+    display: flex;
 
     position: absolute;
     top: 100%;
@@ -116,10 +142,25 @@
     background-color: var(--color-dark);
 
     border-bottom: 1px solid var(--color-border-dark);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-8px);
+
+    transition:
+      opacity 250ms ease,
+      transform 250ms ease,
+      visibility 250ms;
   }
 
   .navbar-links.is-open {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
   }
 
   .navbar-links a {
@@ -130,4 +171,23 @@
   .navbar-links a::after {
     display: none;
   }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .navbar-links,
+  .navbar-links a::after {
+    transition: none;
+  }
+
+  .navbar-links {
+    transform: none;
+  }
+
 }

@@ -1,29 +1,44 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+
 import Navbar from '../components/Navbar';
 import Hero from '../sections/Hero';
 import Experience from '../sections/Experience';
 import Projects from '../sections/Projects';
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 import Skills from '../sections/Skills';
-
+import About from '../sections/About';
+import Contact from '../sections/Contact';
+import Footer from '../components/Footer';
 
 function Home() {
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      const section = document.getElementById(
-        hash.substring(1)
-      );
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
 
-      section?.scrollIntoView({
-        behavior: 'instant',
-      });
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, [hash]);
-  
+    const frame = window.requestAnimationFrame(() => {
+      if (hash) {
+        const section = document.getElementById(
+          hash.substring(1)
+        );
+
+        section?.scrollIntoView({
+          behavior: prefersReducedMotion ? 'instant' : 'smooth',
+          block: 'start',
+        });
+      } else {
+        window.scrollTo({
+          top: 0,
+          behavior: 'instant',
+        });
+      }
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [hash, key]);
+
   return (
     <>
       <Navbar />
@@ -37,42 +52,12 @@ function Home() {
 
         <Skills />
 
-        <section
-          id="about"
-          className="section section-dark"
-        >
-          <div className="container">
-            <p className="mono-label">
-              05 / About
-            </p>
+        <About />
 
-            <hr
-              className="divider"
-              style={{ margin: '24px 0 40px' }}
-            />
-
-            <h2>About Me.</h2>
-          </div>
-        </section>
-
-        <section
-          id="contact"
-          className="section section-light"
-        >
-          <div className="container">
-            <p className="mono-label">
-              06 / Contact
-            </p>
-
-            <hr
-              className="divider"
-              style={{ margin: '24px 0 40px' }}
-            />
-
-            <h2>Let's Work Together.</h2>
-          </div>
-        </section>
+        <Contact />
       </main>
+
+      <Footer />
     </>
   );
 }

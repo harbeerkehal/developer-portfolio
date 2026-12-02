@@ -10,7 +10,7 @@ import {
 
 import './Experience.css';
 
-const RESUME_PATH = '/resume/Harbeer-Kehal-Resume.pdf';
+const RESUME_PATH = '/resume/HarbeerKehalResume.pdf';
 
 function Experience() {
   return (
@@ -83,7 +83,7 @@ function Experience() {
 
                 <a
                     href={RESUME_PATH}
-                    download="Harbeer-Kehal-Resume.pdf"
+                    download="HarbeerKehalResume.pdf"
                     className="resume-panel-header resume-panel-download"
                     aria-label="Download resume PDF"
                 >

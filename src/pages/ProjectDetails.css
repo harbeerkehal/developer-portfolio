@@ -1,4 +1,3 @@
-
 /* ========================================
    PROJECT NAVIGATION
 ======================================== */
@@ -152,13 +151,20 @@
 }
 
 .case-technologies li {
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 400;
+
   padding: 6px 10px;
+  line-height: 1.4;
+
+  letter-spacing: 0;
+  text-transform: none;
 
   border: 1px solid var(--color-border-dark);
-
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  color: var(--color-text-light);
 }
+
 
 
 /* ========================================
