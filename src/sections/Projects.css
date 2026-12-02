@@ -1,0 +1,107 @@
+/* ========================================
+   SECTION SPACING
+======================================== */
+
+.projects {
+  padding-block: clamp(56px, 6vw, 88px);
+}
+
+.projects .section-heading {
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+
+/* ========================================
+   SECTION INTRODUCTION
+======================================== */
+
+.projects-introduction {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 40px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.projects-introduction h2 {
+  font-size: clamp(2.5rem, 4vw, 3.75rem);
+
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.projects-introduction > p {
+  max-width: 380px;
+
+  font-size: 1rem;
+  line-height: 1.65;
+
+  color: var(--color-muted-light);
+}
+
+
+/* ========================================
+   FEATURED PROJECT GRID
+======================================== */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: clamp(24px, 3vw, 48px);
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1024px) {
+
+  .projects-grid {
+    gap: 28px;
+  }
+
+  .projects-introduction {
+    gap: 24px;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+
+  .projects-introduction {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .projects-introduction > p {
+    max-width: 440px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .projects-grid {
+    gap: 32px;
+  }
+
+}

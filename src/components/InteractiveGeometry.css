@@ -1,0 +1,59 @@
+.interactive-geometry {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  cursor: grab;
+}
+
+.interactive-geometry:active {
+  cursor: grabbing;
+}
+
+.interactive-geometry canvas {
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  outline: none;
+}
+
+
+/* WebGL fallback */
+
+.geometry-fallback {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+
+  color: var(--color-muted-light);
+
+  text-align: center;
+}
+
+.geometry-fallback-note {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  opacity: 0.65;
+}
+
+
+/* Mobile interaction */
+
+@media (pointer: coarse) {
+  .interactive-geometry {
+    cursor: default;
+  }
+}

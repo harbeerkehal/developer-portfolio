@@ -1,0 +1,452 @@
+/* ========================================
+   PROJECT CARD LAYOUT
+======================================== */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+/* ========================================
+   PROJECT IMAGE
+======================================== */
+
+.project-preview {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 16 / 10;
+
+  overflow: hidden;
+
+  background-color: #1b1c1c;
+  border: 1px solid var(--color-border-dark);
+}
+
+.project-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  transition: transform 500ms ease;
+}
+
+.project-preview:hover .project-image {
+  transform: scale(1.025);
+}
+
+
+/* ========================================
+   IMAGE PLACEHOLDER
+======================================== */
+
+.project-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  gap: 12px;
+
+  color: var(--color-muted-light);
+}
+
+.placeholder-project-number {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 300;
+
+  line-height: 1;
+  letter-spacing: -0.05em;
+
+  color: #62635f;
+}
+
+.project-image-placeholder .mono-label {
+  font-size: 0.6875rem;
+}
+
+.project-placeholder-note {
+  font-size: 0.75rem;
+
+  color: var(--color-muted-light);
+}
+
+
+/* ========================================
+   PROJECT METADATA
+======================================== */
+
+.project-metadata {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 8px 16px;
+  margin-top: 22px;
+
+  font-size: 0.6875rem;
+
+  color: var(--color-muted-light);
+}
+
+
+/* ========================================
+   PROJECT INFORMATION
+======================================== */
+
+.project-information {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  min-width: 0;
+}
+
+.project-title {
+  margin-top: 16px;
+
+  font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  font-weight: 400;
+
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.project-role {
+  margin-top: 10px;
+
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  color: var(--color-text-light);
+}
+
+.project-description {
+  margin-top: 16px;
+  max-width: 540px;
+
+  font-size: 0.9375rem;
+  line-height: 1.65;
+
+  color: var(--color-muted-light);
+}
+
+
+/* ========================================
+   TECHNOLOGY TAGS
+======================================== */
+
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 6px;
+  margin-top: 20px;
+
+  list-style: none;
+}
+
+.project-technology {
+  padding: 5px 9px;
+
+  border: 1px solid var(--color-border-dark);
+
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.4;
+
+  color: var(--color-text-light);
+}
+
+
+/* ========================================
+   PROJECT FOOTER
+======================================== */
+
+.project-footer {
+  margin-top: 28px;
+
+  border-top: 1px solid var(--color-border-dark);
+  border-bottom: 1px solid var(--color-border-dark);
+}
+
+.project-case-study-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  padding-block: 18px;
+
+  font-size: 0.6875rem;
+
+  color: var(--color-muted-light);
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1024px) {
+
+  .project-title {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+  }
+
+  .project-metadata {
+    font-size: 0.625rem;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+
+  .project-title {
+    font-size: 1.875rem;
+  }
+
+  .project-metadata {
+    margin-top: 18px;
+  }
+
+  .project-description {
+    max-width: 100%;
+  }
+
+  .project-footer {
+    margin-top: 24px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .project-title {
+    font-size: 1.625rem;
+  }
+
+  .project-description {
+    font-size: 0.875rem;
+  }
+
+  .project-metadata {
+    font-size: 0.5625rem;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE APPLICATION SHOWCASE
+======================================== */
+
+.project-preview-mobile {
+  background-color: #d8d8df;
+}
+
+
+/* Screenshot arrangement */
+
+.mobile-showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  gap: 4%;
+  padding: 3% 5%;
+}
+
+
+/* Individual screenshot */
+
+.mobile-showcase-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 24%;
+  min-width: 0;
+
+  gap: 10px;
+
+  transition: transform 400ms ease;
+}
+
+
+/* Centre screenshot */
+
+.mobile-showcase-featured {
+  width: 27%;
+}
+
+
+/* Minimal device frame */
+
+.mobile-device {
+  position: relative;
+
+  width: 100%;
+
+  /* Matches the original screenshot dimensions */
+  aspect-ratio: 946 / 2048;
+
+  overflow: hidden;
+
+  border: 4px solid #222323;
+  border-radius: clamp(8px, 1.4vw, 20px);
+
+  background-color: #ffffff;
+
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Actual application screenshot */
+
+.mobile-screenshot {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+
+/* Screenshot labels */
+
+.mobile-screen-label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.4rem, 0.6vw, 0.625rem);
+
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+
+  color: #51535b;
+}
+
+
+/* Missing screenshot fallback */
+
+.mobile-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+
+  font-size: 0.625rem;
+  text-align: center;
+
+  color: #62635f;
+}
+
+
+/* ========================================
+   SHOWCASE HOVER EFFECTS
+======================================== */
+
+@media (hover: hover) {
+
+  .mobile-showcase-item:hover {
+    transform: translateY(-6px);
+  }
+
+}
+
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+======================================== */
+
+@media (max-width: 768px) {
+
+  .mobile-device {
+    border-width: 3px;
+    border-radius: 14px;
+  }
+
+  .mobile-screen-label {
+    font-size: 0.5625rem;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .mobile-showcase {
+    gap: 4%;
+    padding: 3% 4%;
+  }
+
+  .mobile-device {
+    border-width: 2px;
+    border-radius: 10px;
+  }
+
+  .mobile-showcase-item {
+    gap: 6px;
+  }
+
+  .mobile-screen-label {
+    font-size: 0.4375rem;
+  }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .mobile-showcase-item,
+  .project-image {
+    transition: none;
+  }
+
+  .mobile-showcase-item:hover,
+  .project-preview:hover .project-image {
+    transform: none;
+  }
+
+}
+
+.project-preview-note {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 2;
+
+  font-size: 0.5rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+
+  color: #5b5d64;
+
+  pointer-events: none;
+}

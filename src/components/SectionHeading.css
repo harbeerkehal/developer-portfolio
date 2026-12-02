@@ -1,0 +1,36 @@
+.section-heading {
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+.section-heading-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid;
+}
+
+.section-dark .section-heading-inner {
+  border-color: var(--color-border-dark);
+}
+
+.section-light .section-heading-inner {
+  border-color: var(--color-border-light);
+}
+
+.section-heading-description {
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .section-heading-inner {
+    gap: 12px;
+  }
+
+  .section-heading-description {
+    font-size: 0.625rem;
+  }
+}
