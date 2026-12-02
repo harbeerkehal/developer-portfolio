@@ -33,7 +33,7 @@ export const projects: Project[] = [
     role: 'Scrum Master & Full-Stack Developer',
 
     description:
-      'A full-stack student marketplace designed to support product listings, search, messaging and reservations through integrated RESTful services and relational data architecture.',
+      'An AI-enhanced student marketplace featuring intelligent listing creation, pricing recommendations, personalized furnishing assistance, integrated messaging and reservations.',
 
     technologies: [
       'React',
@@ -41,7 +41,9 @@ export const projects: Project[] = [
       'Python',
       'FastAPI',
       'PostgreSQL',
-      'GitHub',
+      'Docker',
+      'Azure',
+      'CI/CD'
     ],
 
     image: '/images/projects/sharpsight.png',
@@ -63,8 +65,8 @@ export const projects: Project[] = [
 
     role: 'Full-Stack Developer',
 
-    description:
-      'A mobile application designed to streamline patient registration, clinical data collection and healthcare analytics through secure REST APIs, distributed databases and scalable backend infrastructure.',
+   description:
+    'An accessible mobile healthcare application designed for medical camps in rural India, supporting patient registration, biometric functionality, clinical data collection and healthcare analytics through scalable backend infrastructure.',
 
     technologies: [
       'React Native',
@@ -73,6 +75,7 @@ export const projects: Project[] = [
       'YugabyteDB',
       'Kubernetes',
       'JWT',
+      'Biometrics'
     ],
 
     screenshots: [

@@ -68,8 +68,8 @@ function Hero() {
             </div>
 
             <div className="geometry-caption mono-label">
-              <span>Fig. 01 — Torus Knot</span>
-              <span>Interactive Study</span>
+              <span>Figure 1 - Torus Knot</span>
+              <span>Interactive Panel</span>
             </div>
           </div>
 

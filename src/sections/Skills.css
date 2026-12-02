@@ -1,0 +1,267 @@
+
+/* ========================================
+   SECTION SPACING
+======================================== */
+
+.skills {
+  padding-block: clamp(56px, 6vw, 88px);
+}
+
+.skills .section-heading {
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+
+/* ========================================
+   SECTION INTRODUCTION
+======================================== */
+
+.skills-introduction {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 40px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.skills-introduction h2 {
+  font-size: clamp(2.5rem, 4vw, 3.75rem);
+
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.skills-introduction > p {
+  max-width: 380px;
+
+  font-size: 1rem;
+  line-height: 1.65;
+
+  color: var(--color-muted-dark);
+}
+
+
+/* ========================================
+   SKILLS GRID
+======================================== */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  column-gap: clamp(24px, 4vw, 56px);
+  row-gap: 32px;
+
+  padding-bottom: 28px;
+
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+
+/* ========================================
+   SKILL CATEGORY
+======================================== */
+
+.skill-category {
+  min-width: 0;
+
+  padding-top: 18px;
+
+  border-top: 1px solid var(--color-border-light);
+}
+
+.skill-category-number {
+  display: block;
+
+  font-size: 0.6875rem;
+
+  color: var(--color-muted-dark);
+}
+
+.skill-category-title {
+  margin-top: 12px;
+
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+
+/* ========================================
+   INLINE SKILL LIST
+======================================== */
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+
+  column-gap: 0;
+  row-gap: 4px;
+
+  margin-top: 14px;
+  padding: 0;
+
+  list-style: none;
+}
+
+.skill-item {
+  display: inline;
+
+  font-size: 0.9375rem;
+  line-height: 1.8;
+
+  color: var(--color-muted-dark);
+}
+
+
+/* Dot separator */
+
+.skill-item:not(:last-child)::after {
+  content: '·';
+
+  display: inline-block;
+  margin-inline: 8px;
+
+  color: var(--color-muted-dark);
+}
+
+
+/* ========================================
+   PROFESSIONAL SKILLS
+======================================== */
+
+.professional-skills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  align-items: center;
+
+  column-gap: clamp(24px, 4vw, 56px);
+
+  padding-block: 24px;
+
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.professional-skills-heading {
+  min-width: 0;
+}
+
+.professional-skills-list {
+  grid-column: span 2;
+
+  margin-top: 0;
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1024px) {
+
+  .skills-grid {
+    column-gap: 28px;
+    row-gap: 28px;
+  }
+
+  .skill-category-title {
+    font-size: 1.25rem;
+  }
+
+  .skill-item {
+    font-size: 0.875rem;
+  }
+
+  .professional-skills {
+    column-gap: 28px;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+
+  .skills-introduction {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .skills-introduction > p {
+    max-width: 440px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 24px;
+    row-gap: 24px;
+  }
+
+  .skill-category {
+    padding-top: 16px;
+  }
+
+  .skill-category-title {
+    font-size: 1.125rem;
+  }
+
+  .skill-list {
+    margin-top: 12px;
+  }
+
+  .professional-skills {
+    grid-template-columns: 1fr;
+
+    gap: 16px;
+    padding-block: 24px;
+  }
+
+  .professional-skills-list {
+    grid-column: auto;
+
+    margin-top: 0;
+  }
+
+}
+
+
+/* ========================================
+   SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 480px) {
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+  }
+
+  .skill-category-title {
+    font-size: 1.125rem;
+  }
+
+  .skill-category-number {
+    font-size: 0.625rem;
+  }
+
+  .skill-item {
+    font-size: 0.8125rem;
+  }
+
+  .skill-item:not(:last-child)::after {
+    margin-inline: 6px;
+  }
+
+}

@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Code2 } from 'lucide-react';
 
 import type { Project } from '../data/projects';
+import { Link } from 'react-router-dom';
 
 import './ProjectCard.css';
+import { projectDetails } from '../data/projectDetails';
+
 
 interface ProjectCardProps {
   project: Project;
@@ -17,6 +20,10 @@ function ProjectCard({ project }: ProjectCardProps) {
 
   const isMobileProject =
     Boolean(project.screenshots?.length);
+
+  const githubUrl = projectDetails.find(
+    (item) => item.id === project.id
+  )?.githubUrl;
 
   return (
     <article
@@ -167,10 +174,26 @@ function ProjectCard({ project }: ProjectCardProps) {
 
       <div className="project-footer">
 
-        <span className="project-case-study-status mono-label">
-          Case Study Coming Soon
+        <Link
+          to={`/projects/${project.id}`}
+          className="project-case-study-link mono-label"
+        >
+          Explore Project
           <ArrowUpRight size={18} aria-hidden="true" />
-        </span>
+        </Link>
+
+        {githubUrl && (
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-github-link mono-label"
+          >
+            <Code2 size={16} />
+              GitHub
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        )}
 
       </div>
 

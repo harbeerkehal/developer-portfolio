@@ -74,6 +74,6 @@ export const professionalImpact: ImpactMetric[] = [
   },
   {
     value: '~67%',
-    description: 'Reduction in production rollbacks',
+    description: 'Reduction in production rollbacks during the 2025-26 fiscal year at Transfer Payment Ontario',
   },
 ];
