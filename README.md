@@ -1,32 +1,45 @@
-# React + TypeScript + Vite
+# Harbeer Kehal | Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+My personal portfolio, built to showcase my software engineering projects, professional experience and technical skills.
 
-Currently, two official plugins are available:
+**Live website:** https://harbeerkehal.vercel.app
+![Portfolio homepage](public/social-preview.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## About
 
-## React Compiler
+The site includes project case studies covering system design, implementation decisions and testing, along with screenshots, source code links and a downloadable resume. The homepage features an interactive 3D torus knot and the site is responsive across desktop and mobile.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the Oxlint configuration
+- React, TypeScript and Vite
+- CSS and Switzer typography
+- Three.js and React Three Fiber
+- GSAP and React Router
+- Vercel
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Running locally
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Install dependencies:
+
+```bash
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Start the development server:
+
+```bash
+npm run dev
+```
+
+To build and preview the production version:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Project content
+
+Project cards and case studies are maintained in `src/data/projects.ts` and `src/data/projectDetails.ts`. Screenshots are stored in `public/images/projects`, with separate optimized WebP files for previews and full-size galleries.
+
+The production site is hosted on Vercel and deployed from the main branch.
