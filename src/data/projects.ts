@@ -17,13 +17,55 @@ export interface Project {
   image?: string;
   imageAlt?: string;
   screenshots?: ProjectScreenshot[];
+  desktopScreenshots?: ProjectScreenshot[];
 }
 
 export const projects: Project[] = [
   {
+    id: 'relay',
+    number: '01',
+    title: 'Relay - Distributed API Monitoring',
+    category: 'Distributed Systems & Backend Development',
+    period: '2026',
+    role: 'Independent Full-Stack Developer',
+
+    description:
+      'An API monitoring platform with distributed Go workers, durable job scheduling, incident tracking and webhook alerts. Validated worker failover and duplicate prevention through crash and replay testing.',
+
+    technologies: [
+      'Go',
+      'PostgreSQL',
+      'Redis Streams',
+      'JavaScript',
+      'Docker',
+      'Render',
+    ],
+    desktopScreenshots: [
+      {
+        src: '/images/projects/relay/dashboard-full.webp',
+        previewSrc: '/images/projects/relay/dashboard-preview.webp',
+        alt: 'Relay dashboard displaying endpoint availability, response times and incident counts',
+        label: 'Monitoring dashboard',
+      },
+      {
+        src: '/images/projects/relay/alerts-full.webp',
+        previewSrc: '/images/projects/relay/alerts-preview.webp',
+        alt: 'Relay webhook configuration and alert delivery history',
+        label: 'Alert delivery',
+      },
+      {
+        src: '/images/projects/relay/monitor-config-full.webp',
+        previewSrc: '/images/projects/relay/monitor-config-preview.webp',
+        alt: 'Relay monitor editor with endpoint, check interval and failure threshold settings',
+        label: 'Monitor configuration',
+      },
+    ],
+  },
+
+  {
     id: 'sharpsight-marketplace',
 
-    number: '01',
+    number: '02',
 
     title: 'SharpSight Student Marketplace',
 
@@ -72,7 +114,7 @@ export const projects: Project[] = [
   {
     id: 'healthcare-camp',
 
-    number: '02',
+    number: '03',
 
     title: 'Healthcare Camp Mobile Application',
 
@@ -113,6 +155,47 @@ export const projects: Project[] = [
         previewSrc: '/images/projects/healthcareApp/patient-profile-preview.webp',
         alt: 'Patient profile displaying demonstration clinical records',
         label: 'Patient Management',
+      },
+    ],
+  },
+
+  {
+    id: 'river-club-poker',
+    number: '04',
+    title: 'River Club Poker',
+    category: 'Full-Stack & Multiplayer Application Development',
+    period: '2026',
+    role: 'Independent Full-Stack Developer',
+
+    description:
+      'A multiplayer Texas Hold’em web application with a custom game engine, private rooms, tournaments, computer opponents, voice chat and player analytics, deployed on Cloudflare.',
+
+    technologies: [
+      'React',
+      'JavaScript',
+      'TypeScript',
+      'Cloudflare Workers',
+      'D1 / SQLite',
+      'WebSockets',
+    ],
+    desktopScreenshots: [
+      {
+        src: '/images/projects/river-club-poker/gameplay-full.webp',
+        previewSrc: '/images/projects/river-club-poker/gameplay-preview.webp',
+        alt: 'River Club Poker table during an active hand with player controls and hand rankings',
+        label: 'Gameplay',
+      },
+      {
+        src: '/images/projects/river-club-poker/statistics-full.webp',
+        previewSrc: '/images/projects/river-club-poker/statistics-preview.webp',
+        alt: 'River Club Poker statistics dashboard with hand history and performance charts',
+        label: 'Player statistics',
+      },
+      {
+        src: '/images/projects/river-club-poker/practice-coach-full.webp',
+        previewSrc: '/images/projects/river-club-poker/practice-coach-preview.webp',
+        alt: 'River Club Poker practice coach displaying hand history and decision analysis',
+        label: 'Practice coach',
       },
     ],
   },

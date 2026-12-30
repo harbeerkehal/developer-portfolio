@@ -28,7 +28,7 @@ function Hero() {
             </h1>
 
             <p className="hero-specialties">
-              Full-stack · Backend · Automation
+              Full-stack · Business Analysis · Automation
             </p>
 
             <p className="hero-description">

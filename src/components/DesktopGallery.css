@@ -1,0 +1,175 @@
+/* Desktop application screenshot gallery */
+
+.desktop-gallery {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  background: #1b1c1c;
+  color: var(--color-text-light);
+}
+
+/* Keeps the homepage preview aligned with the existing mobile cards. */
+.desktop-gallery--card {
+  position: absolute;
+  inset: 0;
+}
+
+/* The case study gets a larger, full-width screenshot stage. */
+.desktop-gallery--case {
+  border: 1px solid var(--color-border-dark);
+}
+
+.desktop-gallery-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #171818;
+}
+
+.desktop-gallery--case .desktop-gallery-stage {
+  flex: none;
+  aspect-ratio: 16 / 9;
+}
+
+.desktop-gallery-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  animation: desktop-gallery-fade 180ms ease-out;
+}
+
+@keyframes desktop-gallery-fade {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+.desktop-gallery-unavailable {
+  padding: 16px;
+  font-size: 0.875rem;
+  color: var(--color-muted-light);
+  text-align: center;
+}
+
+.desktop-gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 5px 10px 5px 14px;
+  border-top: 1px solid var(--color-border-dark);
+  background: #1b1c1c;
+}
+
+.desktop-gallery--case .desktop-gallery-toolbar {
+  padding: 10px 16px 10px 20px;
+}
+
+.desktop-gallery-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  font-family: var(--font-primary);
+  line-height: 1.35;
+}
+
+.desktop-gallery-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.desktop-gallery-note {
+  font-size: 0.6875rem;
+  color: var(--color-muted-light);
+  overflow-wrap: anywhere;
+}
+
+.desktop-gallery-controls {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 3px;
+}
+
+.desktop-gallery-count {
+  margin-right: 5px;
+  color: var(--color-muted-light);
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.desktop-gallery-button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+@media (hover: hover) {
+  .desktop-gallery-button:hover {
+    background: #2b2d2c;
+    border-color: var(--color-border-dark);
+  }
+}
+
+.desktop-gallery-button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: -2px;
+}
+
+@media (max-width: 480px) {
+  .desktop-gallery-toolbar,
+  .desktop-gallery--case .desktop-gallery-toolbar {
+    padding-inline: 8px;
+  }
+
+  .desktop-gallery-label {
+    font-size: 0.8125rem;
+  }
+
+  .desktop-gallery-note {
+    font-size: 0.625rem;
+  }
+
+  .desktop-gallery-controls {
+    gap: 0;
+  }
+
+  .desktop-gallery-count {
+    margin-right: 2px;
+    font-size: 0.6875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-gallery-image {
+    animation: none;
+  }
+
+  .desktop-gallery-button {
+    transition: none;
+  }
+}
